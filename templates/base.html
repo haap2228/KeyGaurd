@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KeyGuard - Keylogger Detection Tool</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; background: #f2f5f9; color: #222; }
+  .nav { background: #1b2a49; padding: 14px 30px; }
+  .nav .logo { color: #fff; font-size: 22px; font-weight: bold; margin-right: 40px; }
+  .nav a { color: #cfd8ec; text-decoration: none; margin-right: 22px; font-size: 15px; }
+  .nav a:hover { color: #fff; }
+  .box { max-width: 900px; margin: 30px auto; background: #fff; padding: 30px; border-radius: 8px; }
+  h1 { color: #1b2a49; margin-top: 0; }
+  .btn { display: inline-block; background: #2e7d32; color: #fff; padding: 14px 30px;
+         border-radius: 6px; text-decoration: none; font-size: 18px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+  th { background: #1b2a49; color: #fff; text-align: left; padding: 10px; }
+  td { padding: 10px; border-bottom: 1px solid #ddd; font-size: 14px; vertical-align: top; }
+  .HIGH { background: #c62828; color: #fff; padding: 3px 10px; border-radius: 4px; font-weight: bold; }
+  .MEDIUM { background: #ef6c00; color: #fff; padding: 3px 10px; border-radius: 4px; font-weight: bold; }
+  .LOW { background: #f9a825; color: #222; padding: 3px 10px; border-radius: 4px; font-weight: bold; }
+  .good { background: #e8f5e9; border-left: 6px solid #2e7d32; padding: 15px; font-size: 16px; }
+  .info { background: #e3f2fd; border-left: 6px solid #1565c0; padding: 12px 15px; margin: 15px 0; }
+  .stat { font-size: 16px; margin: 10px 0; }
+  li { margin-bottom: 8px; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <div class="nav">
+    <span class="logo">KeyGuard</span>
+    <a href="/">Home</a>
+    <a href="/scan">Scan Now</a>
+    <a href="/history">Scan History</a>
+    <a href="/awareness">Safety Tips</a>
+  </div>
+  <div class="box">
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

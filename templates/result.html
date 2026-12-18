@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Scan Result</h1>
+<p class="stat">Programs scanned: <b>{{ total }}</b></p>
+<p class="stat">Suspicious programs found: <b>{{ suspicious|length }}</b></p>
+
+{% if suspicious|length == 0 %}
+  <div class="good">No suspicious programs found. Your system looks safe.</div>
+{% else %}
+  <table>
+    <tr><th>PID</th><th>Program</th><th>Risk</th><th>Why was it flagged?</th></tr>
+    {% for p in suspicious %}
+    <tr>
+      <td>{{ p.pid }}</td>
+      <td><b>{{ p.name }}</b><br><small>{{ p.path }}</small></td>
+      <td><span class="{{ p.level }}">{{ p.level }}</span></td>
+      <td>{% for r in p.reasons %}&bull; {{ r }}<br>{% endfor %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <div class="info">
+    <b>What should I do?</b> Do not panic. A flag does not always mean danger.
+    If you do not recognise the program, close it, run an antivirus scan
+    and change your passwords from a safe device.
+  </div>
+{% endif %}
+<p><a class="btn" href="/scan">Scan Again</a></p>
+{% endblock %}

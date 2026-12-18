@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome to KeyGuard</h1>
+<p>A <b>keylogger</b> is a hidden program that secretly records everything you type,
+including passwords, card numbers and messages.</p>
+<p>KeyGuard checks all the programs running on your computer and warns you
+if any of them look like a keylogger.</p>
+
+<div class="info">
+  <b>How it works:</b> KeyGuard looks at every running program and checks 3 simple rules:
+  <ol>
+    <li>Does the name match a known keylogger?</li>
+    <li>Is it using a key-capturing library (like pynput)?</li>
+    <li>Is it running from a strange folder like Temp or Downloads?</li>
+  </ol>
+</div>
+
+<p><a class="btn" href="/scan">Start Scan</a></p>
+{% endblock %}

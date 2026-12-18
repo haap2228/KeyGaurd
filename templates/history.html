@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Scan History</h1>
+{% if rows|length == 0 %}
+  <p>No scans yet. Run your first scan from the Home page.</p>
+{% else %}
+  <table>
+    <tr><th>Date and Time</th><th>Programs Scanned</th><th>Suspicious Found</th></tr>
+    {% for r in rows %}
+    <tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td></tr>
+    {% endfor %}
+  </table>
+{% endif %}
+{% endblock %}
